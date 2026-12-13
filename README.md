@@ -2,9 +2,18 @@
 
 Unity 6.7 (URP 2D) da yozilgan original 2D pixel-art platformer: Windows va Android uchun, 6 ta level. O'yinning grafikasi, ovoz effektlari va musiqasi to'liq kod orqali yaratilgan: tashqaridan yuklab olingan asset yo'q.
 
+## ⬇ Yuklab olish
+
+| Platforma | Fayl |
+|---|---|
+| Android (8.0+) | [Nuri_Android.apk](https://github.com/Farruxjon-CODER/nuri-platformer/releases/latest/download/Nuri_Android.apk) |
+| Windows | [Nuri_Windows.zip](https://github.com/Farruxjon-CODER/nuri-platformer/releases/latest/download/Nuri_Windows.zip) |
+
+Barcha versiyalar: [Releases](https://github.com/Farruxjon-CODER/nuri-platformer/releases).
+
 ## ▶ Qanday o'ynash
 
-**Tayyor o'yin:** `Build/Windows/Nuri.exe` faylini ishga tushiring.
+**Tayyor o'yin:** Windows uchun zipni oching va `Nuri.exe` ni ishga tushiring. O'zingiz build qilsangiz, natija `Build/Windows/Nuri.exe` da bo'ladi.
 
 **Unity ichida:** `Assets/Scenes/MainMenu` sahnasini oching va ▶ Play tugmasini bosing.
 
