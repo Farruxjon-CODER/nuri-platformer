@@ -37,3 +37,7 @@ sysinfo.txt
 crashlytics-buildid.txt
 .DS_Store
 Thumbs.db
+
+# Imzolash kalitlari (hech qachon git'ga qo'shilmaydi)
+*.keystore
+*.jks

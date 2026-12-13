@@ -23,7 +23,51 @@ namespace Platformer.EditorTools
         [MenuItem("Tools/Platformer/Dev/Android build (papka ochilmasin)")]
         public static void BuildQuiet() => Build();
 
-        public static BuildReport Build()
+        public static BuildReport Build() => Build(false);
+
+        /// <summary>
+        /// Google Play uchun imzolangan .aab. Faqat tools/build_play.ps1 orqali ishga tushadi:
+        /// keystore yo'li va paroli muhit o'zgaruvchilaridan olinadi va diskka yozilmaydi.
+        /// Natija: &lt;loyiha&gt;/Build/Play/Nuri-&lt;versiya&gt;.aab (+ native symbols zip).
+        /// </summary>
+        public static void BuildPlayBundle()
+        {
+            string keystore = System.Environment.GetEnvironmentVariable("NURI_KEYSTORE");
+            string pass = System.Environment.GetEnvironmentVariable("NURI_KEYSTORE_PASS");
+            string alias = System.Environment.GetEnvironmentVariable("NURI_KEY_ALIAS") ?? "nuri-upload";
+            if (string.IsNullOrEmpty(keystore) || !File.Exists(keystore) || string.IsNullOrEmpty(pass))
+            {
+                const string msg = "PLAY BUILD: NURI_KEYSTORE / NURI_KEYSTORE_PASS berilmagan yoki keystore topilmadi. tools/build_play.ps1 orqali ishga tushiring.";
+                Debug.LogError(msg);
+                Directory.CreateDirectory(Path.GetDirectoryName(LogPath));
+                File.WriteAllText(LogPath, msg);
+                return;
+            }
+            if (int.TryParse(System.Environment.GetEnvironmentVariable("NURI_VERSION_CODE"), out int code) && code > 0)
+                PlayerSettings.Android.bundleVersionCode = code;
+            string ver = System.Environment.GetEnvironmentVariable("NURI_VERSION_NAME");
+            if (!string.IsNullOrEmpty(ver)) PlayerSettings.bundleVersion = ver;
+
+            PlayerSettings.Android.useCustomKeystore = true;
+            PlayerSettings.Android.keystoreName = keystore;
+            PlayerSettings.Android.keystorePass = pass;
+            PlayerSettings.Android.keyaliasName = alias;
+            PlayerSettings.Android.keyaliasPass = pass;
+            try { Build(true); }
+            finally
+            {
+                // Keystore yo'li va parol ProjectSettings'da (git'da) qolmasin
+                PlayerSettings.Android.useCustomKeystore = false;
+                PlayerSettings.Android.keystoreName = "";
+                PlayerSettings.Android.keystorePass = "";
+                PlayerSettings.Android.keyaliasName = "";
+                PlayerSettings.Android.keyaliasPass = "";
+                EditorUserBuildSettings.buildAppBundle = false;
+                AssetDatabase.SaveAssets();
+            }
+        }
+
+        private static BuildReport Build(bool playBundle)
         {
             if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Android, BuildTarget.Android))
             {
@@ -47,18 +91,27 @@ namespace Platformer.EditorTools
             PlayerSettings.SetScriptingBackend(android, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64 | AndroidArchitecture.ARMv7;
             PlayerSettings.SetApplicationIdentifier(android, "com.indieuz.nuri");
-            EditorUserBuildSettings.buildAppBundle = false; // .apk — telefonga to'g'ridan-to'g'ri o'rnatish uchun
+            // .apk — telefonga to'g'ridan-to'g'ri o'rnatish uchun; .aab — Google Play uchun
+            EditorUserBuildSettings.buildAppBundle = playBundle;
+            EditorUserBuildSettings.androidCreateSymbols = playBundle ? AndroidCreateSymbols.Public : AndroidCreateSymbols.Disabled;
+            string outPath = Path.Combine(OutputDir, "Nuri.apk");
+            if (playBundle)
+            {
+                string playDir = Path.GetFullPath(Path.Combine(OutputDir, "..", "Play"));
+                Directory.CreateDirectory(playDir);
+                outPath = Path.Combine(playDir, $"Nuri-{PlayerSettings.bundleVersion}-{PlayerSettings.Android.bundleVersionCode}.aab");
+            }
             var options = new BuildPlayerOptions
             {
                 scenes = scenes,
-                locationPathName = Path.Combine(OutputDir, "Nuri.apk"),
+                locationPathName = outPath,
                 target = BuildTarget.Android,
                 targetGroup = BuildTargetGroup.Android,
                 options = BuildOptions.None,
             };
             var report = BuildPipeline.BuildPlayer(options);
             var s = report.summary;
-            string result = $"ANDROID BUILD {s.result}: {s.outputPath}  ({s.totalSize / (1024 * 1024)} MB, {s.totalTime.TotalSeconds:0}s, xatolar: {s.totalErrors})";
+            string result = $"{(playBundle ? "PLAY BUILD" : "ANDROID BUILD")} {s.result}: {s.outputPath}  ({s.totalSize / (1024 * 1024)} MB, {s.totalTime.TotalSeconds:0}s, xatolar: {s.totalErrors})";
             if (s.result == BuildResult.Succeeded) Debug.Log(result); else Debug.LogError(result);
             var errors = report.steps.SelectMany(st => st.messages)
                 .Where(m => m.type == LogType.Error || m.type == LogType.Exception)

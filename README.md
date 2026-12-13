@@ -18,6 +18,19 @@ Unity 6.7 (URP 2D) da yozilgan original 2D pixel-art platformer: Windows va Andr
 
 Barcha versiyalar: [Releases](https://github.com/Farruxjon-CODER/nuri-platformer/releases).
 
+## Google Play uchun build
+
+Play `.aab` (Android App Bundle) va upload kalit bilan imzolashni talab qiladi. Unity yopiq holatda:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\build_play.ps1 -VersionCode 1 -VersionName 1.0
+```
+
+- Birinchi marta `Documents\NuriKeys\nuri-upload.keystore` yaratiladi. Uni va parolini zaxiralang, keyingi versiyalar shu kalit bilan imzolanadi.
+- Natija: `Build/Play/Nuri-<versiya>-<kod>.aab` va native symbols zip.
+- Har yangi yuklashda `-VersionCode` ni 1 taga oshiring.
+- Store matnlari, grafika va anketa javoblari: [`play-store/`](play-store/listing.md).
+
 ## ▶ Qanday o'ynash
 
 **Tayyor o'yin:** Windows uchun zipni oching va `Nuri.exe` ni ishga tushiring. O'zingiz build qilsangiz, natija `Build/Windows/Nuri.exe` da bo'ladi.
