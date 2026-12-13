@@ -2,6 +2,13 @@
 
 Unity 6.7 (URP 2D) da yozilgan original 2D pixel-art platformer: Windows va Android uchun, 6 ta level. O'yinning grafikasi, ovoz effektlari va musiqasi to'liq kod orqali yaratilgan: tashqaridan yuklab olingan asset yo'q.
 
+<p align="center">
+  <img src="docs/lava.webp" width="49%" alt="5-level: Olovli g'or"/>
+  <img src="docs/snow.webp" width="49%" alt="4-level: qor"/>
+  <img src="docs/castle.webp" width="49%" alt="6-level: qal'a"/>
+  <img src="docs/touch.webp" width="49%" alt="Android ekran tugmalari"/>
+</p>
+
 ## ⬇ Yuklab olish
 
 | Platforma | Fayl |
