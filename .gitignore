@@ -1,0 +1,39 @@
+# Unity tomonidan avtomatik yaratiladigan papkalar
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/.utmp/
+
+# Build natijalari (tayyor fayllar GitHub Releases'da)
+/[Bb]uild/
+/[Bb]uilds/
+*.apk
+*.aab
+*.unitypackage
+
+# IDE fayllari
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Crash va OS fayllari
+sysinfo.txt
+crashlytics-buildid.txt
+.DS_Store
+Thumbs.db
