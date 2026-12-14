@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>{{{ PRODUCT_NAME }}} — brauzerda o'ynang</title>
+    <meta name="description" content="Nuri: Sarguzasht — o'zbek tilidagi pixel-art platformer. 6 ta level, bepul, reklamasiz.">
+    <meta name="theme-color" content="#1a1530">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Nuri">
+    <link rel="icon" type="image/png" href="TemplateData/favicon.png">
+    <link rel="apple-touch-icon" href="TemplateData/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="TemplateData/style.css">
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+
+    <div id="loading">
+      <img src="TemplateData/icon-512.png" alt="">
+      <h1>Nuri: <span>Sarguzasht</span></h1>
+      <div id="bar"><div id="bar-fill"></div></div>
+      <small id="loading-text">Yuklanmoqda… 0%</small>
+      <div id="ios-tip">To'liq ekranda o'ynash uchun: pastdagi <b>Ulashish</b> tugmasini bosing → <b>Bosh ekranga qo'shish</b>. Shunda Nuri ilovadek ochiladi va yutuqlaringiz saqlanib qoladi.</div>
+    </div>
+
+    <div id="rotate">
+      <div class="phone"></div>
+      <h2>Telefonni yoting</h2>
+      <p>Nuri yotiq ekranda o'ynaladi</p>
+    </div>
+
+    <div id="error"></div>
+
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+      var loading = document.querySelector("#loading");
+      var barFill = document.querySelector("#bar-fill");
+      var loadingText = document.querySelector("#loading-text");
+      var errorBox = document.querySelector("#error");
+
+      var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+                  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var standalone = window.navigator.standalone === true ||
+                       window.matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches;
+      if (isIOS && !standalone) document.querySelector("#ios-tip").style.display = "block";
+
+      function showBanner(msg, type) {
+        if (type !== "error") { console.warn(msg); return; }
+        errorBox.textContent = msg;
+        errorBox.style.display = "block";
+      }
+
+      // Android: birinchi teginishda to'liq ekran va yotiq holat (iOS Safari buni qo'llamaydi)
+      if (!isIOS && /Android/i.test(navigator.userAgent)) {
+        document.addEventListener("pointerup", function goFull() {
+          var el = document.documentElement;
+          var req = el.requestFullscreen || el.webkitRequestFullscreen;
+          if (req && !document.fullscreenElement) {
+            Promise.resolve(req.call(el)).then(function () {
+              if (screen.orientation && screen.orientation.lock) return screen.orientation.lock("landscape");
+            }).catch(function () {});
+          }
+        }, { once: true });
+      }
+
+      var buildUrl = "Build";
+      var config = {
+        arguments: [],
+#if PROGRESSIVE_ASSET_LOADING
+        primaryDataUrls: {{{ JSON.stringify(PRIMARY_DATA_FILES) }}},
+        secondaryDataUrls: {{{ JSON.stringify(SECONDARY_DATA_FILES) }}},
+#else
+        dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}",
+#endif
+        frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_WASM
+        codeUrl: buildUrl + "/{{{ CODE_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+        symbolsUrl: buildUrl + "/{{{ SYMBOLS_FILENAME }}}",
+#endif
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+        showBanner: showBanner,
+      };
+
+      var script = document.createElement("script");
+      script.src = buildUrl + "/{{{ LOADER_FILENAME }}}";
+      script.onload = function () {
+        createUnityInstance(canvas, config, function (progress) {
+          var p = Math.round(progress * 100);
+          barFill.style.width = p + "%";
+          loadingText.textContent = "Yuklanmoqda… " + p + "%";
+        }).then(function () {
+          loading.style.display = "none";
+          canvas.focus();
+        }).catch(function (message) {
+          loadingText.textContent = "Yuklab bo'lmadi";
+          showBanner("Xatolik: " + message + " — sahifani yangilang yoki boshqa brauzerda oching.", "error");
+        });
+      };
+      script.onerror = function () { showBanner("O'yin fayllari topilmadi. Sahifani yangilang.", "error"); };
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>

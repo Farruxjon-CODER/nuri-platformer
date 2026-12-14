@@ -36,6 +36,10 @@ namespace Platformer.UI
             levelsButton.onClick.AddListener(ShowLevelSelect);
             resetButton.onClick.AddListener(ResetProgress);
             quitButton.onClick.AddListener(Quit);
+#if UNITY_WEBGL || UNITY_IOS
+            // Brauzerda va iOS'da ilovani yopib bo'lmaydi (Apple esa bunday tugmani rad etadi)
+            quitButton.gameObject.SetActive(false);
+#endif
             backButton.onClick.AddListener(ShowMain);
 
             for (int i = 0; i < levelButtons.Length; i++)

@@ -1,0 +1,10 @@
+# Netlify: o'yinning brauzer versiyasi (web/). Unity'ni Netlify yig'a olmaydi,
+# shuning uchun tayyor build repoga qo'yiladi: Tools → Platformer → 7. WebGL build uni web/ ga ko'chiradi.
+[build]
+  publish = "web"
+  command = ""
+
+[[headers]]
+  for = "/Build/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

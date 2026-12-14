@@ -17,13 +17,19 @@ namespace Platformer.Core
         private static void Init()
         {
             if (!Application.isMobilePlatform) return;
+#if !UNITY_WEBGL
+            // Brauzerda kadrlarni brauzerning o'zi boshqaradi (requestAnimationFrame); 60 qo'yilsa silliqlik buziladi
             Application.targetFrameRate = 60;
+#endif
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
+#if !UNITY_WEBGL
+            // Brauzerda ekranni qulflab bo'lmaydi: u yerda "Telefonni yoting" ekrani bor (WebGLTemplates/Nuri)
             Screen.orientation = ScreenOrientation.AutoRotation;
             Screen.autorotateToLandscapeLeft = true;
             Screen.autorotateToLandscapeRight = true;
             Screen.autorotateToPortrait = false;
             Screen.autorotateToPortraitUpsideDown = false;
+#endif
         }
     }
 }

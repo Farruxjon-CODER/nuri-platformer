@@ -31,6 +31,10 @@ namespace Platformer.UI
 
         private void Update()
         {
+#if UNITY_WEBGL
+            // Telefon brauzerida ekranni qulflab bo'lmaydi: telefon tik burilsa o'yin to'xtaydi
+            if (!IsPaused && Platform.IsMobile && Screen.height > Screen.width) { Pause(); return; }
+#endif
             if (!PausePressed()) return;
             if (IsPaused) Resume();
             else Pause();
@@ -70,6 +74,12 @@ namespace Platformer.UI
             var level = LevelManager.Instance;
             if (level != null && level.Player != null && !level.Player.Health.IsDead && !level.IsFinished)
                 level.Player.SetControlEnabled(true);
+        }
+
+        // Boshqa ilovaga yoki boshqa tabga o'tilganda o'yin to'xtab tursin
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            if (!hasFocus && !IsPaused && Platform.IsMobile) Pause();
         }
 
         private void OnDestroy()

@@ -1,6 +1,8 @@
 # Nuri: Sarguzasht
 
-Unity 6.7 (URP 2D) da yozilgan original 2D pixel-art platformer: Windows va Android uchun, 6 ta level. O'yinning grafikasi, ovoz effektlari va musiqasi to'liq kod orqali yaratilgan: tashqaridan yuklab olingan asset yo'q.
+[![Netlify Status](https://api.netlify.com/api/v1/badges/bbbfdc6d-4f0e-413a-8f7a-df0149e873d5/deploy-status)](https://app.netlify.com/projects/nuri-sarguzasht/deploys)
+
+Unity 6.7 (URP 2D) da yozilgan original 2D pixel-art platformer: Windows, Android va brauzer uchun, 6 ta level. O'yinning grafikasi, ovoz effektlari va musiqasi to'liq kod orqali yaratilgan: tashqaridan yuklab olingan asset yo'q.
 
 <p align="center">
   <img src="docs/lava.webp" width="49%" alt="5-level: Olovli g'or"/>
@@ -13,6 +15,7 @@ Unity 6.7 (URP 2D) da yozilgan original 2D pixel-art platformer: Windows va Andr
 
 | Platforma | Fayl |
 |---|---|
+| Brauzer (iPhone, Android, kompyuter) | [nuri-sarguzasht.netlify.app](https://nuri-sarguzasht.netlify.app) |
 | Android (8.0+) | [Nuri_Android.apk](https://github.com/Farruxjon-CODER/nuri-platformer/releases/latest/download/Nuri_Android.apk) |
 | Windows | [Nuri_Windows.zip](https://github.com/Farruxjon-CODER/nuri-platformer/releases/latest/download/Nuri_Windows.zip) |
 
