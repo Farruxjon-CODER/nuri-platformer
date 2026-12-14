@@ -41,3 +41,6 @@ Thumbs.db
 # Imzolash kalitlari (hech qachon git'ga qo'shilmaydi)
 *.keystore
 *.jks
+
+# Netlify CLI holati
+.netlify/
